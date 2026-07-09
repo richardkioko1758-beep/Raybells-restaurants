@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raybells Restaurant | Nyeri – Fine Dining & Catering</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        a { text-decoration: none; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #e94560;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links li a {
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .nav-links li a:hover {
+            background: #e94560;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .login-btn {
+            background: #e94560;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-left: 0.5rem;
+        }
+        .login-btn:hover {
+            background: #c0392b;
+        }
+        .login-btn.logged-in {
+            background: #27ae60;
+        }
+        .login-btn.logged-in:hover {
+            background: #2ecc71;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 70px;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .hero h1 span {
+            color: #e94560;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        .btn {
+            display: inline-block;
+            background: #e94560;
+            color: #fff;
+            padding: 0.8rem 2.2rem;
+            border-radius: 30px;
+            margin: 0.5rem;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: #c0392b;
+        }
+        .btn-wa {
+            background: #25D366;
+        }
+        .btn-wa:hover {
+            background: #128C7E;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff;
+        }
+        .btn-outline:hover {
+            background: #fff;
+            color: #1a1a2e;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #1a1a2e;
+            position: relative;
+        }
+        .section-title span {
+            color: #e94560;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #e94560;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* ===== TODAY'S MEALS ===== */
+        .meals-section {
+            background: #f0f0f5;
+        }
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .meal-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .meal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .meal-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .meal-card .meal-info {
+            padding: 1.5rem;
+        }
+        .meal-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.3rem;
+        }
+        .meal-card .price {
+            color: #e94560;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        .order-wa {
+            background: #25D366;
+            color: #fff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .order-wa:hover {
+            background: #128C7E;
+        }
+
+        /* ===== CATERING SERVICES ===== */
+        .catering-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .catering-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .catering-card:hover {
+            transform: translateY(-5px);
+        }
+        .catering-card i {
+            font-size: 3rem;
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+        .catering-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 220px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: #fff;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        .contact-detail i {
+            font-size: 1.5rem;
+            color: #e94560;
+            width: 40px;
+        }
+        .map {
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 300px;
+        }
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border: 0;
+        }
+        .whatsapp-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: #fff;
+            padding: 1rem;
+            border-radius: 30px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        .whatsapp-btn i {
+            margin-right: 0.5rem;
+        }
+
+        /* ===== ADMIN PANEL (hidden by default) ===== */
+        .admin-panel {
+            background: #eef1f5;
+            padding: 2rem 0;
+            display: none;
+        }
+        .admin-panel.show {
+            display: block;
+        }
+        .admin-panel h3 {
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+        }
+        .admin-form {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .admin-form input,
+        .admin-form select,
+        .admin-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        .admin-form input[type="file"] {
+            padding: 0.5rem;
+            background: #f9f9f9;
+        }
+        .admin-form button {
+            background: #e94560;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .admin-form button:hover {
+            background: #c0392b;
+        }
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .admin-items-list {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+        .admin-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .admin-item:last-child {
+            border-bottom: none;
+        }
+        .admin-item-info {
+            flex: 1;
+        }
+        .admin-item-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 1rem;
+        }
+        .admin-item-delete {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        .admin-item-delete:hover {
+            background: #c0392b;
+        }
+
+        /* ===== SALES DASHBOARD ===== */
+        .sales-section {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .summary-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .filters input, .filters select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            flex: 1;
+            min-width: 150px;
+        }
+        .filters button {
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        .sales-table {
+            overflow-x: auto;
+        }
+        .sales-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .sales-table th {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1rem;
+            text-align: left;
+        }
+        .sales-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .delete-sale {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        .delete-sale:hover {
+            background: #c0392b;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+        footer a {
+            color: #e94560;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #1a1a2e;
+                padding: 1rem 0;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                border-top: 1px solid #333;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .whatsapp-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <nav class="container">
+        <div class="logo">Raybells <span>Restaurant</span></div>
+        <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#meals">Menu</a></li>
+            <li><a href="#catering">Catering</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="login-btn" id="loginBtn"><i class="fas fa-lock"></i> Login</button></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Welcome to <span>Raybells</span> Restaurant</h1>
+        <p>Exquisite dining and professional catering in the heart of Nyeri. Experience flavors that delight.</p>
+        <a href="#meals" class="btn">View Menu</a>
+        <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20would%20like%20to%20make%20a%20reservation" class="btn btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About <span>Raybells</span></h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p><strong>Raybells Restaurant</strong> is a premier dining destination in Nyeri town, offering a warm and elegant atmosphere for breakfast, lunch, and dinner. Our menu features a blend of local and international cuisines, prepared with the freshest ingredients.</p>
+                <p>Beyond our restaurant, we provide full‑service catering for weddings, corporate events, and private parties. Our experienced team ensures every event is memorable and delicious.</p>
+                <a href="#catering" class="btn">Explore Catering</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Raybells Restaurant interior">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TODAY'S MEALS ===== -->
+<section id="meals" class="meals-section">
+    <div class="container">
+        <h2 class="section-title">Today's <span>Special</span></h2>
+        <div class="meals-grid" id="todayMealsContainer">
+            <!-- Dynamic meals will be injected -->
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATERING SERVICES ===== -->
+<section id="catering">
+    <div class="container">
+        <h2 class="section-title">Catering <span>Services</span></h2>
+        <div class="catering-grid">
+            <div class="catering-card">
+                <i class="fas fa-ring"></i>
+                <h3>Weddings</h3>
+                <p>Elegant menus and flawless service for your special day.</p>
+                <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20need%20wedding%20catering" class="btn-wa" target="_blank" style="display: inline-block; padding: 0.4rem 1.2rem; border-radius:30px; margin-top:0.5rem;"><i class="fab fa-whatsapp"></i> Inquire</a>
+            </div>
+            <div class="catering-card">
+                <i class="fas fa-briefcase"></i>
+                <h3>Corporate</h3>
+                <p>Professional catering for meetings, conferences, and office events.</p>
+                <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20need%20corporate%20catering" class="btn-wa" target="_blank" style="display: inline-block; padding: 0.4rem 1.2rem; border-radius:30px; margin-top:0.5rem;"><i class="fab fa-whatsapp"></i> Inquire</a>
+            </div>
+            <div class="catering-card">
+                <i class="fas fa-users"></i>
+                <h3>Private Parties</h3>
+                <p>Custom menus for birthdays, anniversaries, and family gatherings.</p>
+                <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20need%20party%20catering" class="btn-wa" target="_blank" style="display: inline-block; padding: 0.4rem 1.2rem; border-radius:30px; margin-top:0.5rem;"><i class="fab fa-whatsapp"></i> Inquire</a>
+            </div>
+            <div class="catering-card">
+                <i class="fas fa-church"></i>
+                <h3>Church Events</h3>
+                <p>Reliable and affordable catering for church gatherings and fundraisers.</p>
+                <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20need%20church%20catering" class="btn-wa" target="_blank" style="display: inline-block; padding: 0.4rem 1.2rem; border-radius:30px; margin-top:0.5rem;"><i class="fab fa-whatsapp"></i> Inquire</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" style="background: #f0f0f5;">
+    <div class="container">
+        <h2 class="section-title">Our <span>Gallery</span></h2>
+        <div class="gallery-grid" id="galleryContainer">
+            <!-- Dynamic gallery images -->
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Get in <span>Touch</span></h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Reach Us</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div><strong>Location:</strong><br>Kimathi Way, Nyeri Town<br>(Opposite Nyeri National Polytechnic)</div>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <div><strong>Call:</strong><br><a href="tel:+254715333928">+254 116869465</a></div>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div><strong>Email:</strong><br><a href="mailto:info@raybells.co.ke">info@raybells.co.ke</a></div>
+                </div>
+                <div class="contact-detail">
+                    <i class="far fa-clock"></i>
+                    <div><strong>Hours:</strong><br>Mon–Sat 7:00 AM – 10:00 PM<br>Sun 10:00 AM – 6:00 PM</div>
+                </div>
+                <div class="whatsapp-buttons">
+                    <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20want%20to%20order%20food" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> Order Food</a>
+                    <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20need%20catering%20services" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> Book Catering</a>
+                </div>
+            </div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.749800437386!2d36.947678!3d-0.420126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18285d8c9b7b4b5d%3A0x8c9b7b4b5d8c9b7b!2sNyeri%20Town!5e0!3m2!1sen!2ske!4v1620000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ADMIN PANEL (hidden by default) ===== -->
+<section id="adminPanel" class="admin-panel">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3><span id="roleDisplay"></span> Dashboard</h3>
+            <button class="btn" id="logoutBtn" style="background: #e74c3c;">Logout</button>
+        </div>
+
+        <!-- Seller Section -->
+        <div id="sellerSection" style="display: none;">
+            <div class="sales-section">
+                <h4>➕ Record Sale</h4>
+                <div class="admin-form">
+                    <input type="text" id="saleItem" placeholder="Food item (e.g., Nyama Choma)" required>
+                    <input type="number" id="saleQuantity" placeholder="Quantity" min="1" required>
+                    <input type="number" id="salePrice" placeholder="Price per item (KSh)" min="0" step="1" required>
+                    <select id="salePayment">
+                        <option value="Cash">Cash</option>
+                        <option value="M-Pesa">M-Pesa</option>
+                    </select>
+                    <p><strong>Total:</strong> KSh <span id="totalDisplay">0</span></p>
+                    <button id="recordSaleBtn">Save Sale</button>
+                </div>
+            </div>
+            <div class="sales-section">
+                <h4>📋 My Sales</h4>
+                <div id="mySalesTable"></div>
+            </div>
+        </div>
+
+        <!-- Owner Section -->
+        <div id="ownerSection" style="display: none;">
+            <div class="summary-cards">
+                <div class="summary-card"><h4>Today</h4><div class="value" id="totalToday">KSh 0</div></div>
+                <div class="summary-card"><h4>This Week</h4><div class="value" id="totalWeek">KSh 0</div></div>
+                <div class="summary-card"><h4>This Month</h4><div class="value" id="totalMonth">KSh 0</div></div>
+            </div>
+            <div class="filters">
+                <input type="date" id="filterDate" placeholder="Date">
+                <input type="text" id="filterSeller" placeholder="Seller name">
+                <select id="filterPayment"><option value="">All Payments</option><option value="Cash">Cash</option><option value="M-Pesa">M-Pesa</option></select>
+                <button id="applyFilters">Apply Filters</button>
+            </div>
+            <div class="sales-table">
+                <h4>All Sales</h4>
+                <table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th>Payment</th><th>Seller</th><th>Action</th></tr></thead><tbody id="allSalesBody"></tbody></table>
+            </div>
+            <div class="sales-table" style="margin-top: 2rem;">
+                <h4>Seller Performance</h4>
+                <table><thead><tr><th>Seller</th><th>Total (KSh)</th></tr></thead><tbody id="sellerPerformanceBody"></tbody></table>
+            </div>
+
+            <!-- Admin: Manage Meals -->
+            <div class="admin-form">
+                <h4>Add Today's Meal</h4>
+                <input type="text" id="mealName" placeholder="Meal name">
+                <input type="text" id="mealDesc" placeholder="Short description">
+                <input type="text" id="mealPrice" placeholder="Price (e.g., KSh 450)">
+                <input type="file" id="mealImageFile" accept="image/*">
+                <img id="mealImagePreview" class="image-preview">
+                <button id="addMealBtn">Add Meal</button>
+            </div>
+            <div class="admin-items-list">
+                <h4>Current Meals</h4>
+                <div id="adminMealsList"></div>
+            </div>
+
+            <!-- Admin: Manage Gallery -->
+            <div class="admin-form">
+                <h4>Add Gallery Image</h4>
+                <input type="text" id="galleryTitle" placeholder="Image title">
+                <input type="text" id="galleryDesc" placeholder="Description">
+                <input type="file" id="galleryImageFile" accept="image/*">
+                <img id="galleryImagePreview" class="image-preview">
+                <button id="addGalleryBtn">Add to Gallery</button>
+            </div>
+            <div class="admin-items-list">
+                <h4>Current Gallery</h4>
+                <div id="adminGalleryList"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Raybells Restaurant. All rights reserved. | Developed with ❤️ by Nyeri National Polytechnic Trainee</p>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ============================================================
+    // DATA STORAGE (localStorage)
+    // ============================================================
+    const STORAGE_MEALS = 'raybellsMeals';
+    const STORAGE_GALLERY = 'raybellsGallery';
+    const STORAGE_SALES = 'raybellsSales';
+    const SELLER_PASSWORD = 'seller123';
+    const OWNER_PASSWORD = 'admin123';
+
+    // Default meals & gallery (using stock images)
+    const defaultMeals = [
+        { name: 'Grilled Chicken', desc: 'Juicy grilled chicken with vegetables', price: 'KSh 550', image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500' },
+        { name: 'Beef Steak', desc: 'Tender beef steak with mashed potatoes', price: 'KSh 750', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500' },
+        { name: 'Vegetable Pilau', desc: 'Spiced rice with fresh vegetables', price: 'KSh 400', image: 'https://images.unsplash.com/photo-1565557623262-b1cacc7e007b?w=500' }
+    ];
+    const defaultGallery = [
+        { title: 'Dining Area', desc: 'Elegant setting for dinner', image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500' },
+        { title: 'Catering Spread', desc: 'Buffet for corporate event', image: 'https://images.unsplash.com/photo-1555244162-803834f70033?w=500' },
+        { title: 'Wedding Setup', desc: 'Beautifully decorated reception', image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=500' }
+    ];
+
+    function loadMeals() {
+        const stored = localStorage.getItem(STORAGE_MEALS);
+        if (stored) return JSON.parse(stored);
+        localStorage.setItem(STORAGE_MEALS, JSON.stringify(defaultMeals));
+        return defaultMeals;
+    }
+    function saveMeals(meals) { localStorage.setItem(STORAGE_MEALS, JSON.stringify(meals)); }
+
+    function loadGallery() {
+        const stored = localStorage.getItem(STORAGE_GALLERY);
+        if (stored) return JSON.parse(stored);
+        localStorage.setItem(STORAGE_GALLERY, JSON.stringify(defaultGallery));
+        return defaultGallery;
+    }
+    function saveGallery(gallery) { localStorage.setItem(STORAGE_GALLERY, JSON.stringify(gallery)); }
+
+    function loadSales() {
+        const stored = localStorage.getItem(STORAGE_SALES);
+        return stored ? JSON.parse(stored) : [];
+    }
+    function saveSales(sales) { localStorage.setItem(STORAGE_SALES, JSON.stringify(sales)); }
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+    function renderTodayMeals() {
+        const meals = loadMeals();
+        const container = document.getElementById('todayMealsContainer');
+        container.innerHTML = meals.map(meal => `
+            <div class="meal-card">
+                <img src="${meal.image}" alt="${meal.name}">
+                <div class="meal-info">
+                    <h3>${meal.name}</h3>
+                    <p>${meal.desc}</p>
+                    <div class="price">${meal.price}</div>
+                    <a href="https://wa.me/254715333928?text=Hello%20Raybells%2C%20I%20would%20like%20to%20order%20${encodeURIComponent(meal.name)}" class="order-wa" target="_blank"><i class="fab fa-whatsapp"></i> Order</a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderGallery() {
+        const gallery = loadGallery();
+        const container = document.getElementById('galleryContainer');
+        container.innerHTML = gallery.map(item => `
+            <div class="gallery-item">
+                <img src="${item.image}" alt="${item.title}">
+                <div class="gallery-overlay">
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderAdminMealsList() {
+        const meals = loadMeals();
+        const container = document.getElementById('adminMealsList');
+        if (!container) return;
+        container.innerHTML = meals.map((meal, index) => `
+            <div class="admin-item">
+                <img src="${meal.image}" class="admin-item-thumb">
+                <div class="admin-item-info"><strong>${meal.name}</strong> ${meal.price}</div>
+                <button class="admin-item-delete" data-type="meal" data-index="${index}">Delete</button>
+            </div>
+        `).join('');
+    }
+
+    function renderAdminGalleryList() {
+        const gallery = loadGallery();
+        const container = document.getElementById('adminGalleryList');
+        if (!container) return;
+        container.innerHTML = gallery.map((item, index) => `
+            <div class="admin-item">
+                <img src="${item.image}" class="admin-item-thumb">
+                <div class="admin-item-info"><strong>${item.title}</strong> - ${item.desc}</div>
+                <button class="admin-item-delete" data-type="gallery" data-index="${index}">Delete</button>
+            </div>
+        `).join('');
+    }
+
+    // ============================================================
+    // SALES FUNCTIONS
+    // ============================================================
+    function recordSale(sale) {
+        const sales = loadSales();
+        sales.push(sale);
+        saveSales(sales);
+    }
+
+    function deleteSale(index) {
+        const sales = loadSales();
+        sales.splice(index, 1);
+        saveSales(sales);
+    }
+
+    function formatDate(date) {
+        const d = new Date(date);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    // Seller: show own sales
+    function renderMySales() {
+        if (!currentUser.role || currentUser.role !== 'seller') return;
+        const sales = loadSales();
+        const mySales = sales.filter(s => s.seller === currentUser.name);
+        const table = document.getElementById('mySalesTable');
+        if (!table) return;
+        if (mySales.length === 0) {
+            table.innerHTML = '<p>No sales recorded yet.</p>';
+            return;
+        }
+        let html = '<table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Total</th><th>Payment</th></tr></thead><tbody>';
+        mySales.forEach(s => {
+            html += `<tr><td>${s.date}</td><td>${s.item}</td><td>${s.qty}</td><td>KSh ${s.total}</td><td>${s.payment}</td></tr>`;
+        });
+        html += '</tbody></table>';
+        table.innerHTML = html;
+    }
+
+    // Owner dashboard
+    function renderOwnerDashboard() {
+        const sales = loadSales();
+        const today = formatDate(new Date());
+        const now = new Date();
+        const startOfWeek = new Date(now);
+        startOfWeek.setDate(now.getDate() - now.getDay());
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+        let totalToday = 0, totalWeek = 0, totalMonth = 0;
+        sales.forEach(s => {
+            if (s.date === today) totalToday += s.total;
+            const saleDate = new Date(s.date + 'T00:00:00');
+            if (saleDate >= startOfWeek) totalWeek += s.total;
+            if (saleDate >= startOfMonth) totalMonth += s.total;
+        });
+        document.getElementById('totalToday').innerText = 'KSh ' + totalToday;
+        document.getElementById('totalWeek').innerText = 'KSh ' + totalWeek;
+        document.getElementById('totalMonth').innerText = 'KSh ' + totalMonth;
+
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const sales = loadSales();
+        const filterDate = document.getElementById('filterDate')?.value;
+        const filterSeller = document.getElementById('filterSeller')?.value.toLowerCase();
+        const filterPayment = document.getElementById('filterPayment')?.value;
+
+        let filtered = sales;
+        if (filterDate) filtered = filtered.filter(s => s.date === filterDate);
+        if (filterSeller) filtered = filtered.filter(s => s.seller.toLowerCase().includes(filterSeller));
+        if (filterPayment) filtered = filtered.filter(s => s.payment === filterPayment);
+
+        const tbody = document.getElementById('allSalesBody');
+        if (!tbody) return;
+        tbody.innerHTML = filtered.map((s, index) => {
+            // original index needed for delete
+            const origIndex = sales.findIndex(orig => 
+                orig.date === s.date && orig.item === s.item && orig.qty === s.qty && 
+                orig.total === s.total && orig.seller === s.seller
+            );
+            return `<tr>
+                <td>${s.date}</td>
+                <td>${s.item}</td>
+                <td>${s.qty}</td>
+                <td>KSh ${s.price}</td>
+                <td>KSh ${s.total}</td>
+                <td>${s.payment}</td>
+                <td>${s.seller}</td>
+                <td><button class="delete-sale" data-index="${origIndex}">Delete</button></td>
+            </tr>`;
+        }).join('');
+
+        // Seller performance
+        const perf = {};
+        sales.forEach(s => { perf[s.seller] = (perf[s.seller] || 0) + s.total; });
+        const perfBody = document.getElementById('sellerPerformanceBody');
+        if (perfBody) {
+            perfBody.innerHTML = Object.entries(perf).map(([seller, total]) => 
+                `<tr><td>${seller}</td><td>KSh ${total}</td></tr>`
+            ).join('');
+        }
+    }
+
+    // ============================================================
+    // USER STATE & LOGIN
+    // ============================================================
+    let currentUser = { role: null, name: null };
+
+    function updateUILogin() {
+        const panel = document.getElementById('adminPanel');
+        const loginBtn = document.getElementById('loginBtn');
+        const sellerSection = document.getElementById('sellerSection');
+        const ownerSection = document.getElementById('ownerSection');
+        const roleDisplay = document.getElementById('roleDisplay');
+
+        if (currentUser.role) {
+            panel.classList.add('show');
+            loginBtn.classList.add('logged-in');
+            loginBtn.innerHTML = '<i class="fas fa-user"></i> ' + (currentUser.role === 'owner' ? 'Owner' : currentUser.name);
+            roleDisplay.innerText = currentUser.role === 'owner' ? 'Owner' : 'Seller: ' + currentUser.name;
+
+            if (currentUser.role === 'seller') {
+                sellerSection.style.display = 'block';
+                ownerSection.style.display = 'none';
+                renderMySales();
+            } else {
+                sellerSection.style.display = 'none';
+                ownerSection.style.display = 'block';
+                renderOwnerDashboard();
+                renderAdminMealsList();
+                renderAdminGalleryList();
+            }
+        } else {
+            panel.classList.remove('show');
+            loginBtn.classList.remove('logged-in');
+            loginBtn.innerHTML = '<i class="fas fa-lock"></i> Login';
+        }
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+        if (currentUser.role) return;
+        const role = prompt('Login as: (seller or owner)');
+        if (!role) return;
+        const pwd = prompt('Enter password:');
+        if (role.toLowerCase() === 'seller' && pwd === SELLER_PASSWORD) {
+            const name = prompt('Enter your name:');
+            if (!name) return;
+            currentUser = { role: 'seller', name };
+            sessionStorage.setItem('raybellsUser', JSON.stringify(currentUser));
+            updateUILogin();
+        } else if (role.toLowerCase() === 'owner' && pwd === OWNER_PASSWORD) {
+            currentUser = { role: 'owner', name: 'Owner' };
+            sessionStorage.setItem('raybellsUser', JSON.stringify(currentUser));
+            updateUILogin();
+        } else {
+            alert('Invalid credentials');
+        }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        currentUser = { role: null, name: null };
+        sessionStorage.removeItem('raybellsUser');
+        updateUILogin();
+    });
+
+    // ============================================================
+    // RECORD SALE (Seller)
+    // ============================================================
+    document.getElementById('recordSaleBtn').addEventListener('click', () => {
+        if (!currentUser.role || currentUser.role !== 'seller') {
+            alert('You must be logged in as a seller.');
+            return;
+        }
+        const item = document.getElementById('saleItem').value.trim();
+        const qty = parseInt(document.getElementById('saleQuantity').value);
+        const price = parseFloat(document.getElementById('salePrice').value);
+        const payment = document.getElementById('salePayment').value;
+        if (!item || !qty || !price) { alert('Please fill all fields'); return; }
+        const total = qty * price;
+        const sale = {
+            date: formatDate(new Date()),
+            item, qty, price, total,
+            payment,
+            seller: currentUser.name,
+            timestamp: Date.now()
+        };
+        recordSale(sale);
+        document.getElementById('saleItem').value = '';
+        document.getElementById('saleQuantity').value = '';
+        document.getElementById('salePrice').value = '';
+        document.getElementById('salePayment').value = 'Cash';
+        document.getElementById('totalDisplay').innerText = '0';
+        renderMySales();
+        alert('✅ Sale recorded!');
+    });
+
+    // Auto-calculate total
+    document.getElementById('saleQuantity').addEventListener('input', updateTotal);
+    document.getElementById('salePrice').addEventListener('input', updateTotal);
+    function updateTotal() {
+        const qty = parseFloat(document.getElementById('saleQuantity').value) || 0;
+        const price = parseFloat(document.getElementById('salePrice').value) || 0;
+        document.getElementById('totalDisplay').innerText = qty * price;
+    }
+
+    // ============================================================
+    // DELETE SALE (Owner only)
+    // ============================================================
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('delete-sale')) {
+            if (!currentUser.role || currentUser.role !== 'owner') {
+                alert('Only owner can delete sales.');
+                return;
+            }
+            const index = e.target.dataset.index;
+            deleteSale(index);
+            renderOwnerDashboard();
+        }
+    });
+
+    // ============================================================
+    // FILTERS (Owner)
+    // ============================================================
+    document.getElementById('applyFilters').addEventListener('click', applyFilters);
+
+    // ============================================================
+    // ADMIN: ADD MEAL & GALLERY (Owner)
+    // ============================================================
+    document.getElementById('addMealBtn').addEventListener('click', () => {
+        if (!currentUser.role || currentUser.role !== 'owner') return;
+        const name = document.getElementById('mealName').value.trim();
+        const desc = document.getElementById('mealDesc').value.trim();
+        const price = document.getElementById('mealPrice').value.trim();
+        const file = document.getElementById('mealImageFile').files[0];
+        if (!name || !desc || !price || !file) { alert('Fill all fields and choose an image.'); return; }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const meals = loadMeals();
+            meals.push({ name, desc, price, image: e.target.result });
+            saveMeals(meals);
+            renderTodayMeals();
+            renderAdminMealsList();
+            document.getElementById('mealName').value = '';
+            document.getElementById('mealDesc').value = '';
+            document.getElementById('mealPrice').value = '';
+            document.getElementById('mealImageFile').value = '';
+            document.getElementById('mealImagePreview').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById('addGalleryBtn').addEventListener('click', () => {
+        if (!currentUser.role || currentUser.role !== 'owner') return;
+        const title = document.getElementById('galleryTitle').value.trim();
+        const desc = document.getElementById('galleryDesc').value.trim();
+        const file = document.getElementById('galleryImageFile').files[0];
+        if (!title || !desc || !file) { alert('Fill all fields and choose an image.'); return; }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const gallery = loadGallery();
+            gallery.push({ title, desc, image: e.target.result });
+            saveGallery(gallery);
+            renderGallery();
+            renderAdminGalleryList();
+            document.getElementById('galleryTitle').value = '';
+            document.getElementById('galleryDesc').value = '';
+            document.getElementById('galleryImageFile').value = '';
+            document.getElementById('galleryImagePreview').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Image previews
+    document.getElementById('mealImageFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const preview = document.getElementById('mealImagePreview');
+                preview.src = ev.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    document.getElementById('galleryImageFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const preview = document.getElementById('galleryImagePreview');
+                preview.src = ev.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Delete from admin lists (meals & gallery)
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('admin-item-delete')) {
+            if (!currentUser.role || currentUser.role !== 'owner') return;
+            const type = e.target.dataset.type;
+            const index = e.target.dataset.index;
+            if (type === 'meal') {
+                const meals = loadMeals();
+                meals.splice(index, 1);
+                saveMeals(meals);
+                renderTodayMeals();
+                renderAdminMealsList();
+            } else if (type === 'gallery') {
+                const gallery = loadGallery();
+                gallery.splice(index, 1);
+                saveGallery(gallery);
+                renderGallery();
+                renderAdminGalleryList();
+            }
+        }
+    });
+
+    // ============================================================
+    // MOBILE MENU, SMOOTH SCROLL, STICKY HEADER
+    // ============================================================
+    document.querySelector('.mobile-menu').addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.remove('active');
+        });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').style.background = window.scrollY > 100 ? '#0f0f1f' : '#1a1a2e';
+    });
+
+    // ============================================================
+    // INIT – check session for logged-in user
+    // ============================================================
+    (function init() {
+        const saved = sessionStorage.getItem('raybellsUser');
+        if (saved) {
+            currentUser = JSON.parse(saved);
+            updateUILogin();
+        }
+        renderTodayMeals();
+        renderGallery();
+    })();
+</script>
+</body>
+</html>
